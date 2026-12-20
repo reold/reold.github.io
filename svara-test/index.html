@@ -4387,8 +4387,6 @@ function fetchRelated(t){
    Sources (both through the owner's svara-integrations proxy):
    1. YouTube Music Innertube WEB_REMIX search (videos filter + unfiltered)
       — gives musicVideoType (OMV/ATV/UGC), channel/artist, duration.
-      The key below is YouTube's public web-client key, shipped in the
-      music.youtube.com web app itself; it is not a user credential.
    2. youtube.com search results (ytInitialData) — title/channel/duration/
       views/verified badge. Fallback + cross-check pool.
    A candidate must clear hard gates (all title tokens present, artist or
@@ -4398,7 +4396,6 @@ function fetchRelated(t){
    disabled with a toast; a wrong video is never shown. The winner is
    verified embeddable via oEmbed before it is enabled. Matches (and
    no-matches) are cached in localStorage. */
-var YTM_INNERTUBE_KEY = "AIzaSyC9XL3ZjWddXya6X74dACmw1EYFDG4oT1Y";
 var VIDEO_CACHE_KEY = "svara-test:video-matches:v1";
 var VIDEO_THRESHOLD = 70;
 var videoMode = false;      /* iframe is showing */
@@ -4555,8 +4552,7 @@ function innertubeSearch(query, params){
   var body = {context:{client:{clientName:"WEB_REMIX",
     clientVersion:"1.20241202.01.00", hl:"en", gl:"IN"}}, query:query};
   if (params) body.params = params;
-  var url = "https://music.youtube.com/youtubei/v1/search?key=" +
-    YTM_INNERTUBE_KEY + "&prettyPrint=false";
+  var url = "https://music.youtube.com/youtubei/v1/search?prettyPrint=false";
   return proxyFetch(PROXY_URL + encodeURIComponent(url), {method:"POST",
       headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)})
     .then(function(r){ if (!r.ok) throw new Error("innertube " + r.status); return r.json(); })
