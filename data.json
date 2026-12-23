@@ -2,7 +2,7 @@
   "products": {
     "Svara": {
       "desc": "Advanced mobile music player, with multi-library support",
-      "url": "https://reold.github.io/svara",
+      "url": "https://svara.reold.top",
       "img": "https://raw.githubusercontent.com/reold/svara/refs/heads/main/public/svara.svg",
       "type": "APP"
     },
@@ -20,7 +20,7 @@
     },
     "Melana": {
       "desc": "Modern, responsive movie streaming platform",
-      "url": "https://reold.github.io/melana",
+      "url": "https://melana.reold.top",
       "img": "https://raw.githubusercontent.com/reold/melana/refs/heads/main/src/lib/assets/favicon.svg",
       "type": "APP"
     },
