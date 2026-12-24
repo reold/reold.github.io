@@ -35,14 +35,9 @@
   onMount(async () => {
     const mod = await import("reold-shared");
     mod.processAuthFromUrl();
-    // Discover any existing session before mounting the buttons, so a
-    // signed-in user never sees the other provider's button flash.
-    // Timeout keeps the buttons from hanging on a slow network; initAuth
-    // still completes in the background and the components react.
-    await Promise.race([
-      mod.initAuth(),
-      new Promise((resolve) => setTimeout(resolve, 2500))
-    ]);
+    // Components render a skeleton while authStatus is "unknown", so
+    // mount immediately: no timeout race, no wrong-button flash.
+    void mod.initAuth();
     GoogleSignin = mod.GoogleSignin;
     DiscordSignin = mod.DiscordSignin;
   });
