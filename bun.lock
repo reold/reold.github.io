@@ -6,7 +6,7 @@
       "name": "reold.github.io",
       "dependencies": {
         "@tailwindcss/vite": "^4.3.3",
-        "reold-shared": "github:reold/reold-shared#main",
+        "reold-shared": "github:reold/reold-shared#4a1d138c728a6e707b240f189c2de20850883a8a",
         "tailwindcss": "^4.3.3",
       },
       "devDependencies": {
@@ -294,7 +294,7 @@
 
     "readdirp": ["readdirp@4.1.2", "", {}, "sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg=="],
 
-    "reold-shared": ["reold-shared@github:reold/reold-shared#a65f916", { "peerDependencies": { "svelte": "^5.0.0" } }, "reold-reold-shared-a65f916", "sha512-0Zaf5AtujcSbZag2oSVHpAqHOkoa9sjm74j/Qh3fc5aubO+9wUshRq88487cXGS5oBOeksraKQu0cj0mCW2NZQ=="],
+    "reold-shared": ["reold-shared@github:reold/reold-shared#4a1d138", { "peerDependencies": { "svelte": "^5.0.0" }, "hasInstallScript": true }, "reold-reold-shared-4a1d138", "sha512-g6eKa7/ij4D6q2hO8nrwMmgWZxuWEwxQWI48bSHcdNPkOfOOSZtciimRV+jVMlSU5w3cmYVWyjWvDUbIRHKhLQ=="],
 
     "reusify": ["reusify@1.1.0", "", {}, "sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw=="],
 

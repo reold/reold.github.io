@@ -6,10 +6,13 @@
 
   const products = $derived(data.products);
 
-  // GoogleSignin is client-only (reold-shared touches localStorage at import time)
-  // so we lazy-load it inside onMount to keep SSR/prerender pure.
+  // Sign-in components are client-only (reold-shared touches localStorage
+  // at import time) so we lazy-load them inside onMount to keep
+  // SSR/prerender pure.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let GoogleSignin: any = $state(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let DiscordSignin: any = $state(null);
 
   let socials = {
     GitHub: {
@@ -31,9 +34,17 @@
 
   onMount(async () => {
     const mod = await import("reold-shared");
-    GoogleSignin = mod.GoogleSignin;
     mod.processAuthFromUrl();
-    await mod.initAuth();
+    // Discover any existing session before mounting the buttons, so a
+    // signed-in user never sees the other provider's button flash.
+    // Timeout keeps the buttons from hanging on a slow network; initAuth
+    // still completes in the background and the components react.
+    await Promise.race([
+      mod.initAuth(),
+      new Promise((resolve) => setTimeout(resolve, 2500))
+    ]);
+    GoogleSignin = mod.GoogleSignin;
+    DiscordSignin = mod.DiscordSignin;
   });
 </script>
 
@@ -126,8 +137,16 @@
         >
       {/each}
     </div>
-    {#if GoogleSignin}
-      <GoogleSignin />
+    {#if GoogleSignin && DiscordSignin}
+      <!-- Both buttons signed out; signed in via one provider, only that
+           provider's connected state shows (reold-shared hides the other). -->
+      <div class="flex flex-col items-center gap-2">
+        <GoogleSignin />
+        <DiscordSignin />
+        <p class="text-sm text-white/60">
+          One Reold account, across all Reold apps.
+        </p>
+      </div>
     {/if}
   </div>
   <div
