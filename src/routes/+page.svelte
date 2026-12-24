@@ -139,7 +139,7 @@
         <GoogleSignin />
         <DiscordSignin />
         <p class="text-sm text-white/60">
-          One Reold account, across all Reold apps.
+          One account across all apps
         </p>
       </div>
     {/if}
