@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
-    "reold-shared": "github:reold/reold-shared#3e56ce02233c17f4106324b85e830439c87ac4bd",
+    "reold-shared": "github:reold/reold-shared#5426fcd252bb9d7ae30d8b3ab893a45d79f0822c",
     "tailwindcss": "^4.3.3"
   },
   "trustedDependencies": [
