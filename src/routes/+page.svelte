@@ -6,10 +6,10 @@
 
   const products = $derived(data.products);
 
-  // DiscordSignin is client-only (reold-shared touches localStorage at import time)
+  // GoogleSignin is client-only (reold-shared touches localStorage at import time)
   // so we lazy-load it inside onMount to keep SSR/prerender pure.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let DiscordSignin: any = $state(null);
+  let GoogleSignin: any = $state(null);
 
   let socials = {
     GitHub: {
@@ -31,7 +31,7 @@
 
   onMount(async () => {
     const mod = await import("reold-shared");
-    DiscordSignin = mod.DiscordSignin;
+    GoogleSignin = mod.GoogleSignin;
     mod.processAuthFromUrl();
     await mod.initAuth();
   });
@@ -126,8 +126,8 @@
         >
       {/each}
     </div>
-    {#if DiscordSignin}
-      <DiscordSignin />
+    {#if GoogleSignin}
+      <GoogleSignin />
     {/if}
   </div>
   <div
