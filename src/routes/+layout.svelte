@@ -17,11 +17,11 @@
 <svelte:head>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>Reold — A little software studio solving everyday problems</title>
-  <meta name="description" content="A little software studio solving everyday problems" />
+  <meta name="description" content="Music, movies and cards — one sign-in for all of it." />
   <link rel="canonical" href="https://reold.top/" />
   <meta property="og:site_name" content="Reold" />
   <meta property="og:title" content="Reold — A little software studio solving everyday problems" />
-  <meta property="og:description" content="A little software studio solving everyday problems" />
+  <meta property="og:description" content="Music, movies and cards — one sign-in for all of it." />
   <meta property="og:url" content="https://reold.top/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://reold.top/og.png" />
